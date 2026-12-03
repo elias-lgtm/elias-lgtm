@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -59,9 +58,7 @@ private fun EthiopianCalendarScreen() {
     var selectedDate by remember { mutableStateOf(today) }
 
     val monthDays = EthiopianDateConverter.daysInMonth(visibleYear, visibleMonth)
-    val firstGregorianDay = EthiopianDateConverter.toGregorian(
-        EthiopianDate(visibleYear, visibleMonth, 1)
-    )
+    val firstGregorianDay = EthiopianDateConverter.toGregorian(EthiopianDate(visibleYear, visibleMonth, 1))
     val leadingCells = firstGregorianDay.dayOfWeek.value % 7
     val totalCells = ((leadingCells + monthDays + 6) / 7) * 7
 
@@ -69,9 +66,7 @@ private fun EthiopianCalendarScreen() {
         val index = visibleYear * 13 + visibleMonth - 1 + delta
         visibleYear = Math.floorDiv(index, 13)
         visibleMonth = Math.floorMod(index, 13) + 1
-        selectedDate = EthiopianDateConverter.toGregorian(
-            EthiopianDate(visibleYear, visibleMonth, 1)
-        )
+        selectedDate = EthiopianDateConverter.toGregorian(EthiopianDate(visibleYear, visibleMonth, 1))
     }
 
     Column(
@@ -123,8 +118,7 @@ private fun EthiopianCalendarScreen() {
                     val cellIndex = week * 7 + column
                     val dayNumber = cellIndex - leadingCells + 1
                     if (dayNumber in 1..monthDays) {
-                        val etDate = EthiopianDate(visibleYear, visibleMonth, dayNumber)
-                        val gregorian = EthiopianDateConverter.toGregorian(etDate)
+                        val gregorian = EthiopianDateConverter.toGregorian(EthiopianDate(visibleYear, visibleMonth, dayNumber))
                         val isSelected = gregorian == selectedDate
                         val isToday = gregorian == today
                         Column(
