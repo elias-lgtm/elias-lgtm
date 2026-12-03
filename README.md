@@ -1,20 +1,45 @@
-# Elias Abdu
+# Hi, I'm Elias Abdu
 
-## Computer Science Graduate
+**Computer Science Graduate | Python Developer in Progress**
 
-I have a background in Computer Science, with an interest in software development, problem-solving, and building practical technology solutions.
+I am a Computer Science graduate interested in building practical software, solving problems, and developing reliable applications. I am currently strengthening my Python and backend development skills through hands-on projects.
 
-### Technical Focus
-- Python programming
-- Object-Oriented Programming
-- File handling and data management
-- Git and GitHub
+## Skills
 
-### Projects
-I use this profile to document practical software projects, explore programming concepts, and demonstrate my approach to solving problems.
+- **Programming:** Python
+- **Programming concepts:** Object-oriented programming, functions, exception handling, file handling
+- **Databases:** SQL, SQLite, relational database design, CRUD operations
+- **Tools:** Visual Studio Code, Git, GitHub
 
-### Current Interests
-- Software development
-- Automation and efficient workflows
-- Writing clear, maintainable code
+## Featured Work
 
+### Student Management System — Python & SQLite
+
+A command-line application for managing student records in an SQLite database.
+
+Current features:
+- Register new students
+- View all students
+- Search by student ID
+- Update student information
+- Delete student records with confirmation
+- Use parameterized SQL queries
+- Handle common input and database errors
+- Organize application operations into functions
+
+The project uses a relational database with constraints and an enrollment relationship. I am continuing to improve its structure as I develop my database-backed application skills.
+
+## Currently Learning
+
+- Integrating Python classes with SQLite
+- Building maintainable application structure
+- Git and GitHub workflows
+- Backend development and REST APIs
+
+## Career Interests
+
+I am interested in junior opportunities in Python development, backend development, and software quality assurance, where I can contribute, learn from experienced teammates, and grow through practical engineering work.
+
+---
+
+Thanks for visiting my profile.
