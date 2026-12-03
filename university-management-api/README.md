@@ -26,6 +26,7 @@ A REST API for managing university students, courses, and enrollments. Built wit
 - SQLite
 - Pydantic request and response validation
 - Uvicorn ASGI server
+- Pytest and HTTPX for API tests
 
 ## Setup
 
@@ -67,6 +68,16 @@ To use a different SQLAlchemy-supported database URL, set the `DATABASE_URL` env
 ```powershell
 $env:DATABASE_URL = "sqlite:///C:/path/to/university.db"
 ```
+
+## Run the tests
+
+From the project directory:
+
+```bash
+pytest -q
+```
+
+The API tests use an in-memory SQLite database and do not use your regular project database.
 
 ## Main endpoints
 
@@ -133,6 +144,8 @@ university-management-api/
 │   ├── main.py
 │   ├── models.py
 │   └── schemas.py
+├── tests/
+│   └── test_api.py
 ├── requirements.txt
 ├── schema.sql
 └── README.md
