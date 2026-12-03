@@ -61,3 +61,14 @@ This is an educational portfolio project. Its availability check is suitable for
 ## Author
 
 Elias Abdu — https://github.com/elias-lgtm
+
+
+## Run tests
+
+After installing requirements, run:
+
+```bash
+pytest -q
+```
+
+The API test suite uses an isolated in-memory SQLite database.
