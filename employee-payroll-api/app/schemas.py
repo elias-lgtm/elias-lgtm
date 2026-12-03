@@ -1,8 +1,6 @@
 from decimal import Decimal
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
-
-
-Money = Annotated = Decimal
 
 
 class DepartmentCreate(BaseModel):
@@ -42,7 +40,7 @@ class EmployeeStatusUpdate(BaseModel):
 
 class PayrollCreate(BaseModel):
     employee_id: int
-    period: str = Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")
+    period: str = Field(pattern=r"^\\d{4}-(0[1-9]|1[0-2])$")
     allowances: Decimal = Field(default=Decimal("0.00"), ge=0, max_digits=12, decimal_places=2)
     other_deductions: Decimal = Field(default=Decimal("0.00"), ge=0, max_digits=12, decimal_places=2)
     withholding_rate: Decimal = Field(default=Decimal("0.00"), ge=0, le=1, max_digits=5, decimal_places=4)
