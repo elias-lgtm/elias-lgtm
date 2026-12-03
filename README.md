@@ -1,38 +1,44 @@
 # Hi, I'm Elias Abdu
 
-**Computer Science Graduate | Python Development**
+**Computer Science Graduate | Python Backend & Android Development**
 
-I am a Computer Science graduate interested in building practical software, solving problems, and developing reliable applications. I am strengthening my Python and backend development skills through hands-on projects.
+I am a Computer Science graduate focused on building practical applications and developing skills in Python backend development, relational databases, and Android development.
 
-## Skills
+## Technical Skills
 
-- **Programming:** Python
-- **Backend:** FastAPI, REST API fundamentals
-- **Programming concepts:** Object-oriented programming, functions, exception handling
-- **Databases:** SQL, SQLite, relational database design, CRUD operations
+- **Languages:** Python, Kotlin, SQL
+- **Backend:** FastAPI, REST APIs, Pydantic, SQLAlchemy
+- **Databases:** SQLite, Firebase Authentication, Cloud Firestore
+- **Android:** Android Studio, Jetpack Compose
+- **Concepts:** Object-oriented programming, CRUD, exception handling, database transactions, input validation
 - **Tools:** Visual Studio Code, Git, GitHub
 
 ## Featured Projects
 
-### [University Management API — FastAPI, SQLAlchemy & SQLite](./university-management-api/)
+### Backend APIs
 
-A REST API for managing students, courses, and enrollments. Includes database models, request validation, relational constraints, and interactive API documentation.
+- **[University Management API](./university-management-api/)** — FastAPI, SQLAlchemy and SQLite; manages students, courses and enrollments.
+- **[Employee Payroll API](./employee-payroll-api/)** — FastAPI and SQLite; manages departments, employees, monthly payroll calculations, payroll states and history. Withholding is configurable and is not a statutory tax implementation.
+- **[Bank Account API](./bank-account-api/)** — FastAPI and SQLite; demonstrates accounts, deposits, withdrawals, transfers and account ledger entries.
+- **[Hotel Room Management API](./hotel-room-api/)** — FastAPI and SQLite; manages rooms, guests, availability searches, reservations and stay status transitions.
 
-### [Library Management System — Python & SQLite](./library-management-system/)
+### Android Applications
 
-A command-line application for managing books, library members, borrowing, returns, and available-copy counts.
+- **[Infant Immunization Records](./infant-immunization-android/)** — Kotlin, Android Studio, Firebase Authentication and Cloud Firestore; caregiver-owned child profiles, immunization history and appointment records. Schedule templates are administrator-managed.
+- **[Ethiopian Calendar](./ethiopian-calendar-android/)** — Kotlin and Jetpack Compose; Ethiopian calendar browsing, Gregorian date conversion and Pagume leap-year handling.
 
-### [Student Management System — Python & SQLite](./student-management-system/)
+### Python & SQLite Applications
 
-A command-line application for registering, listing, searching, updating, and deleting student records using parameterized SQL queries.
+- **[Library Management System](./library-management-system/)** — manages books, members, borrowing and returns.
+- **[Student Management System](./student-management-system/)** — registers, lists, searches, updates and deletes student records.
 
-## Currently Learning
+## Current Learning Focus
 
-- Building REST APIs with FastAPI
-- Integrating Python applications with relational databases
-- Automated testing and maintainable application structure
-- Git and GitHub workflows
+- Building maintainable Python backend services
+- Developing Android applications with Firebase
+- Automated testing and database design
+- Improving software quality and GitHub workflows
 
 ## Career Interests
 
-I am interested in junior opportunities in Python development, backend development, and software quality assurance, where I can contribute, learn from experienced teammates, and grow through practical engineering work.
+I am interested in junior opportunities in Python development, backend development, Android development, and software quality assurance. I value practical problem-solving, clear communication, and continuous learning.
