@@ -7,15 +7,20 @@ I am a Computer Science graduate interested in building practical software, solv
 ## Skills
 
 - **Programming:** Python
-- **Programming concepts:** Object-oriented programming, functions, exception handling, file handling
-- **Databases:** SQL, SQLite, relational database fundamentals, CRUD operations
+- **Backend:** FastAPI, REST API fundamentals
+- **Programming concepts:** Object-oriented programming, functions, exception handling
+- **Databases:** SQL, SQLite, relational database design, CRUD operations
 - **Tools:** Visual Studio Code, Git, GitHub
 
 ## Featured Projects
 
+### [University Management API — FastAPI, SQLAlchemy & SQLite](./university-management-api/)
+
+A REST API for managing students, courses, and enrollments. Includes database models, request validation, relational constraints, and interactive API documentation.
+
 ### [Library Management System — Python & SQLite](./library-management-system/)
 
-A command-line application for managing a book catalogue, library members, borrowing, returns, and available-copy counts. Includes relational constraints and standard-library tests.
+A command-line application for managing books, library members, borrowing, returns, and available-copy counts.
 
 ### [Student Management System — Python & SQLite](./student-management-system/)
 
@@ -23,10 +28,10 @@ A command-line application for registering, listing, searching, updating, and de
 
 ## Currently Learning
 
-- Integrating Python classes with SQLite
-- Building maintainable application structure
+- Building REST APIs with FastAPI
+- Integrating Python applications with relational databases
+- Automated testing and maintainable application structure
 - Git and GitHub workflows
-- Backend development and REST APIs
 
 ## Career Interests
 
