@@ -11,15 +11,15 @@ I am a Computer Science graduate interested in building practical software, solv
 - **Databases:** SQL, SQLite, relational database fundamentals, CRUD operations
 - **Tools:** Visual Studio Code, Git, GitHub
 
-## Featured Project
+## Featured Projects
+
+### [Library Management System — Python & SQLite](./library-management-system/)
+
+A command-line application for managing a book catalogue, library members, borrowing, returns, and available-copy counts. Includes relational constraints and standard-library tests.
 
 ### [Student Management System — Python & SQLite](./student-management-system/)
 
-A command-line application for managing student records in a local SQLite database.
-
-Current features include student registration, listing, search, age updates, deletion with confirmation, parameterized SQL queries, database constraints, and basic input/database error handling.
-
-The project currently focuses on student records. Course and enrollment management are planned extensions, not yet implemented.
+A command-line application for registering, listing, searching, updating, and deleting student records using parameterized SQL queries.
 
 ## Currently Learning
 
