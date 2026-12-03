@@ -3,6 +3,7 @@ package com.eliasabdu.infantimmunization
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import java.time.LocalDate
 import java.util.UUID
 
 data class ChildRecord(
@@ -34,6 +35,14 @@ class ImmunizationRepository(
     private fun children(uid: String) =
         db.collection("users").document(uid).collection("children")
 
+    private fun parseDate(value: String, label: String): LocalDate {
+        return try {
+            LocalDate.parse(value.trim())
+        } catch (error: Exception) {
+            throw IllegalArgumentException("$label must use YYYY-MM-DD format.", error)
+        }
+    }
+
     fun listenChildren(
         uid: String,
         onData: (List<ChildRecord>) -> Unit,
@@ -63,14 +72,25 @@ class ImmunizationRepository(
         onComplete: (Exception?) -> Unit
     ) {
         val cleanName = name.trim()
+        val dob = try {
+            parseDate(dateOfBirth, "Date of birth")
+        } catch (error: Exception) {
+            onComplete(error)
+            return
+        }
         if (cleanName.isEmpty()) {
             onComplete(IllegalArgumentException("Child name is required."))
             return
         }
+        if (dob.isAfter(LocalDate.now())) {
+            onComplete(IllegalArgumentException("Date of birth cannot be in the future."))
+            return
+        }
+
         children(uid).add(
             mapOf(
                 "name" to cleanName,
-                "dateOfBirth" to dateOfBirth,
+                "dateOfBirth" to dob.toString(),
                 "guardianUid" to uid,
                 "createdAt" to FieldValue.serverTimestamp()
             )
@@ -118,8 +138,34 @@ class ImmunizationRepository(
     ) {
         val cleanVaccine = vaccineName.trim()
         val cleanDose = doseLabel.trim()
-        if (cleanVaccine.isEmpty() || cleanDose.isEmpty() || dateAdministered.isBlank()) {
-            onComplete(IllegalArgumentException("Vaccine, dose, and administration date are required."))
+        val administered = try {
+            parseDate(dateAdministered, "Administration date")
+        } catch (error: Exception) {
+            onComplete(error)
+            return
+        }
+
+        val nextDate = if (nextAppointmentDate.isBlank()) {
+            null
+        } else {
+            try {
+                parseDate(nextAppointmentDate, "Next appointment date")
+            } catch (error: Exception) {
+                onComplete(error)
+                return
+            }
+        }
+
+        if (cleanVaccine.isEmpty() || cleanDose.isEmpty()) {
+            onComplete(IllegalArgumentException("Vaccine and dose are required."))
+            return
+        }
+        if (administered.isAfter(LocalDate.now())) {
+            onComplete(IllegalArgumentException("Administration date cannot be in the future."))
+            return
+        }
+        if (nextDate != null && nextDate.isBefore(administered)) {
+            onComplete(IllegalArgumentException("Next appointment cannot be before the administration date."))
             return
         }
 
@@ -127,9 +173,9 @@ class ImmunizationRepository(
         val record = mapOf(
             "vaccineName" to cleanVaccine,
             "doseLabel" to cleanDose,
-            "dateAdministered" to dateAdministered.trim(),
+            "dateAdministered" to administered.toString(),
             "healthFacility" to healthFacility.trim(),
-            "nextAppointmentDate" to nextAppointmentDate.trim().ifEmpty { null },
+            "nextAppointmentDate" to nextDate?.toString(),
             "recordedBy" to uid,
             "createdAt" to FieldValue.serverTimestamp()
         )
@@ -138,12 +184,12 @@ class ImmunizationRepository(
         val batch = db.batch()
         batch.set(childRef.collection("immunizations").document(recordId), record)
 
-        if (nextAppointmentDate.isNotBlank()) {
+        if (nextDate != null) {
             val appointmentId = UUID.randomUUID().toString()
             batch.set(
                 childRef.collection("appointments").document(appointmentId),
                 mapOf(
-                    "date" to nextAppointmentDate.trim(),
+                    "date" to nextDate.toString(),
                     "title" to "$cleanVaccine — $cleanDose follow-up",
                     "status" to "scheduled",
                     "sourceRecordId" to recordId,
