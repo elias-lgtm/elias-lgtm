@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -63,14 +65,15 @@ private fun EthiopianCalendarScreen() {
     val totalCells = ((leadingCells + monthDays + 6) / 7) * 7
 
     fun moveMonth(delta: Int) {
-        val index = visibleYear * 13 + visibleMonth - 1 + delta
-        visibleYear = Math.floorDiv(index, 13)
+        val index = (visibleYear - 1) * 13 + visibleMonth - 1 + delta
+        if (index < 0) return
+        visibleYear = Math.floorDiv(index, 13) + 1
         visibleMonth = Math.floorMod(index, 13) + 1
         selectedDate = EthiopianDateConverter.toGregorian(EthiopianDate(visibleYear, visibleMonth, 1))
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(18.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("የኢትዮጵያ ዘመን አቆጣጠር", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -97,7 +100,9 @@ private fun EthiopianCalendarScreen() {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = { moveMonth(-1) }) { Text("‹ Previous") }
+            TextButton(onClick = { moveMonth(-1) }, enabled = !(visibleYear == 1 && visibleMonth == 1)) {
+                Text("‹ Previous")
+            }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(EthiopianDateConverter.monthNamesAmharic[visibleMonth - 1], fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 Text("${EthiopianDateConverter.monthNamesEnglish[visibleMonth - 1]} $visibleYear")
