@@ -66,3 +66,14 @@ This is an educational portfolio project, not a real banking system. It has no a
 ## Author
 
 Elias Abdu — https://github.com/elias-lgtm
+
+
+## Run tests
+
+After installing requirements, run:
+
+```bash
+pytest -q
+```
+
+The API test suite uses an isolated in-memory SQLite database.
