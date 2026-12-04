@@ -10,7 +10,7 @@ I am a Computer Science graduate focused on building practical applications and 
 - **Backend:** FastAPI, REST APIs, Pydantic, SQLAlchemy
 - **Databases:** SQLite, Firebase Authentication, Cloud Firestore
 - **Android:** Android Studio, Jetpack Compose
-- **Concepts:** Object-oriented programming, CRUD, exception handling, database transactions, input validation
+- **Concepts:** Object-oriented programming, abstraction, inheritance, polymorphism, CRUD, exception handling, database transactions
 - **Tools:** Visual Studio Code, Git, GitHub
 
 ## Featured Projects
@@ -32,6 +32,8 @@ I am a Computer Science graduate focused on building practical applications and 
 - **[University Course Management System (OOP)](./university-course-management-oop/)** — an in-memory Python application demonstrating classes, object relationships, student/course registration and enrollment management.
 - **[Library Management System](./library-management-system/)** — Python and SQLite; manages books, members, borrowing and returns.
 - **[Student Management System](./student-management-system/)** — Python and SQLite; registers, lists, searches, updates and deletes student records.
+- **[Animal Polymorphism Demonstration](./animal-polymorphism-demo/)** — a Python OOP exercise demonstrating abstract classes, inheritance, method overriding and runtime polymorphism.
+- **[Payment Processing Demonstration](./payment-processing-demo/)** — a simulated Python OOP exercise demonstrating payment-method abstraction, polymorphism and input validation. It does not process real payments.
 
 ## Current Learning Focus
 
