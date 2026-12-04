@@ -121,7 +121,9 @@ def health():
 
 @app.post("/vehicles", status_code=201)
 def add_vehicle(payload: VehicleCreate, db: Session = Depends(get_db)):
-    vehicle = Vehicle(**payload.model_dump(), registration_number=payload.registration_number.strip().upper())
+    vehicle_data = payload.model_dump()
+    vehicle_data["registration_number"] = payload.registration_number.strip().upper()
+    vehicle = Vehicle(**vehicle_data)
     db.add(vehicle)
     try:
         db.commit()
