@@ -21,11 +21,21 @@ I am a Computer Science graduate focused on building practical applications and 
 - **[Employee Payroll API](./employee-payroll-api/)** — FastAPI and SQLite; manages departments, employees, monthly payroll calculations, payroll states and history. Withholding is configurable and is not a statutory tax implementation.
 - **[Bank Account API](./bank-account-api/)** — FastAPI and SQLite; demonstrates accounts, deposits, withdrawals, transfers and account ledger entries.
 - **[Hotel Room Management API](./hotel-room-api/)** — FastAPI and SQLite; manages rooms, guests, availability searches, reservations and stay status transitions.
+- **[Inventory & POS API](./inventory-pos-api/)** — FastAPI and SQLite; product catalogue, low-stock filtering, multi-item checkout and stock decrement transactions.
+- **[Clinic Appointment API](./clinic-appointment-api/)** — FastAPI and SQLite; provider and patient registration, appointment booking, overlap checks and appointment status workflow. It is for scheduling only, not clinical advice.
+- **[Event Ticketing API](./event-ticketing-api/)** — FastAPI and SQLite; events, ticket capacity, reservations, booking references, confirmation and cancellation.
+- **[Restaurant Ordering API](./restaurant-order-api/)** — FastAPI and SQLite; menu stock, multi-item orders, kitchen workflow and cancellation handling.
+- **[Fleet & Maintenance API](./fleet-maintenance-api/)** — FastAPI and SQLite; vehicles, drivers, trip scheduling, overlap checks, odometer updates and maintenance records.
+- **[Job Application Tracker API](./job-application-tracker-api/)** — FastAPI and SQLite; companies, applications, work modes, follow-up dates and status history.
 
 ### Android Applications
 
 - **[Infant Immunization Records](./infant-immunization-android/)** — Kotlin, Android Studio, Firebase Authentication and Cloud Firestore; caregiver-owned child profiles, immunization history and appointment records. Schedule templates are administrator-managed.
 - **[Ethiopian Calendar](./ethiopian-calendar-android/)** — Kotlin and Jetpack Compose; Ethiopian calendar browsing, Gregorian date conversion and Pagume leap-year handling.
+- **[Habit & Goal Tracker](./habit-goal-tracker-android/)** — Kotlin and Jetpack Compose; create habits, mark daily checklist progress and keep data locally on the device.
+- **[Personal Budget & Expense Tracker](./personal-budget-android/)** — Kotlin and Jetpack Compose; record expenses, categorize spending and view a running total offline.
+- **[Campus Planner](./campus-planner-android/)** — Kotlin and Jetpack Compose; organize classes, exams, assignments and study sessions by date.
+- **[Offline Notes](./offline-notes-android/)** — Kotlin and Jetpack Compose; create, edit, search and delete local notes without a network account.
 
 ### Python Applications
 
