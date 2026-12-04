@@ -27,10 +27,11 @@ I am a Computer Science graduate focused on building practical applications and 
 - **[Infant Immunization Records](./infant-immunization-android/)** — Kotlin, Android Studio, Firebase Authentication and Cloud Firestore; caregiver-owned child profiles, immunization history and appointment records. Schedule templates are administrator-managed.
 - **[Ethiopian Calendar](./ethiopian-calendar-android/)** — Kotlin and Jetpack Compose; Ethiopian calendar browsing, Gregorian date conversion and Pagume leap-year handling.
 
-### Python & SQLite Applications
+### Python Applications
 
-- **[Library Management System](./library-management-system/)** — manages books, members, borrowing and returns.
-- **[Student Management System](./student-management-system/)** — registers, lists, searches, updates and deletes student records.
+- **[University Course Management System (OOP)](./university-course-management-oop/)** — an in-memory Python application demonstrating classes, object relationships, student/course registration and enrollment management.
+- **[Library Management System](./library-management-system/)** — Python and SQLite; manages books, members, borrowing and returns.
+- **[Student Management System](./student-management-system/)** — Python and SQLite; registers, lists, searches, updates and deletes student records.
 
 ## Current Learning Focus
 
