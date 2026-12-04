@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface OrderEventRepository extends JpaRepository<OrderEvent, Long> {
     List<OrderEvent> findByOrderIdOrderByVersionAsc(String orderId);
+    boolean existsByOrderId(String orderId);
 }
