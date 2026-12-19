@@ -13,42 +13,42 @@ These are the projects I recommend reviewing first.
 
 A batch data pipeline that validates customer CSV records, normalizes identifiers and email addresses, detects duplicates, quarantines invalid rows, and produces clean output files and a JSON quality report.
 
-[View project](./python-data-quality-pipeline/)
+[View project](https://github.com/elias-lgtm/customer-data-quality-pipeline)
 
 ### 2. Event-Sourced Order Fulfillment Engine
 **Java 21 · Spring Boot · Spring Data JPA · H2**
 
 A REST API that models order lifecycle changes as append-only events and reconstructs current order state by replaying the event history. Includes lifecycle validation and event-history inspection.
 
-[View project](./java-event-sourced-orders/)
+[View project](https://github.com/elias-lgtm/event-sourced-orders)
 
 ### 3. Real-Time Collaborative Workspace
 **TypeScript · Node.js · Express · Socket.IO · Zod**
 
 A collaboration backend with workspace rooms, live Kanban updates, runtime payload validation, and revision-based conflict detection.
 
-[View project](./typescript-collaborative-workspace/)
+[View project](https://github.com/elias-lgtm/collaborative-workspace)
 
 ### 4. University Management API
 **Python · FastAPI · SQLAlchemy · SQLite · Pytest**
 
 A REST API for student, course, and enrollment management, with request validation, relational constraints, and automated API tests.
 
-[View project](./university-management-api/)
+[View project](https://github.com/elias-lgtm/university-management-api)
 
 ### 5. Go Rate-Limiting API Gateway
 **Go · HTTP · Token Bucket · Concurrency**
 
 A small HTTP gateway demonstrating per-client token-bucket rate limiting, thread-safe shared state, HTTP 429 responses, and unit tests.
 
-[View project](./go-rate-limiting-gateway/)
+[View project](https://github.com/elias-lgtm/go-rate-limiting-gateway)
 
 ### 6. Infant Immunization Records — Android
 **Kotlin · Jetpack Compose · Firebase Authentication · Cloud Firestore**
 
 A caregiver-focused record-keeping prototype for child profiles, immunization history, and appointment notes, with owner-scoped Firestore data.
 
-[View project](./infant-immunization-android/)
+[View project](https://github.com/elias-lgtm/infant-immunization-android)
 
 ## Other Projects
 
