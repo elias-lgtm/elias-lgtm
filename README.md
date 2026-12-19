@@ -1,75 +1,103 @@
-# Hi, I'm Elias Abdu
+# Elias Abdu
 
-**Computer Science Graduate | Backend, Mobile & Systems Development**
+**Computer Science Graduate | Backend Development | Data Engineering | Mobile Applications**
 
-I am a Computer Science graduate focused on building practical software across backend services, mobile applications, data tooling, and systems programming. This profile contains learning projects and portfolio prototypes in several programming languages.
+I build practical software projects focused on backend APIs, data quality, real-time applications, and Android development. This profile brings together portfolio projects and learning implementations that demonstrate how I approach software design, validation, persistence, testing, and documentation.
 
-## Technologies
+## Featured Projects
 
-- **Languages:** Python, Java, JavaScript, TypeScript, Go, C#, PHP, Kotlin, Rust, Solidity
-- **Backend:** FastAPI, Spring Boot, ASP.NET Core, Node.js, REST APIs, WebSockets
-- **Databases:** SQLite, H2, Room, Firebase Authentication, Cloud Firestore
-- **Mobile:** Android Studio, Java Android, Kotlin/Jetpack Compose, React Native/Expo
-- **Data & systems:** ETL validation, token-bucket rate limiting, structured log analysis, event-sourced workflows, smart contracts
-- **Tools:** Git, GitHub, Maven, Gradle, Foundry
+These are the projects I recommend reviewing first.
 
-## New Advanced Projects
+### 1. Customer Data Quality & ELT Pipeline
+**Python · Pydantic · pytest**
 
-### Enterprise backend and collaboration
+A batch data pipeline that validates customer CSV records, normalizes identifiers and email addresses, detects duplicates, quarantines invalid rows, and produces clean output files and a JSON quality report.
 
-- **[Event-Sourced Order Fulfillment Engine](./java-event-sourced-orders/)** — Java 21, Spring Boot, Spring Data JPA and H2. Append-only order events, state reconstruction, order lifecycle transitions and event history.
-- **[Real-Time Collaborative Workspace](./typescript-collaborative-workspace/)** — TypeScript, Node.js, Express and Socket.IO. Workspace rooms, live Kanban updates, payload validation and revision-based conflict detection.
-- **[Customer Data Quality & ELT Pipeline](./python-data-quality-pipeline/)** — Python and Pydantic. CSV validation, normalization, deduplication, quarantine outputs and quality reports.
-- **[Go Rate-Limiting API Gateway](./go-rate-limiting-gateway/)** — Go standard library. Concurrent token-bucket throttling, per-client keys, HTTP 429 handling and unit tests.
-- **[IT Service Desk & Asset Lifecycle API](./csharp-it-service-desk/)** — C#, ASP.NET Core, EF Core and SQLite. Ticket workflows, priority-based targets, comments, asset registration and assignment.
-- **[Community Volunteer Coordination API](./php-community-volunteer-api/)** — PHP 8, PDO and SQLite. Volunteer directory, community needs, assignments, capacity checks and completion tracking.
+[View project](./python-data-quality-pipeline/)
 
-### Mobile applications
+### 2. Event-Sourced Order Fulfillment Engine
+**Java 21 · Spring Boot · Spring Data JPA · H2**
 
-- **[Field Response Reports](./java-disaster-response-android/)** — Java Android, Room and SQLite. Offline incident/resource reports, priority labels and background database operations.
-- **[Travel Planner Mobile](./react-native-travel-planner/)** — JavaScript, React Native and Expo. Multi-trip planning, dated itineraries, estimated costs and offline persistence.
+A REST API that models order lifecycle changes as append-only events and reconstructs current order state by replaying the event history. Includes lifecycle validation and event-history inspection.
 
-### Systems and blockchain
+[View project](./java-event-sourced-orders/)
 
-- **[Log Intelligence CLI](./rust-log-intelligence/)** — Rust, Serde and Clap. JSONL log parsing, malformed-row tracking, service/level aggregation, ranked error summaries and trace-ID extraction.
-- **[Supply Chain Provenance Contract](./solidity-supply-chain/)** — Solidity 0.8.24 and Foundry. Authorized actors, batch registration, checkpoint hashes, custody handovers, delivery and dispute workflows.
+### 3. Real-Time Collaborative Workspace
+**TypeScript · Node.js · Express · Socket.IO · Zod**
+
+A collaboration backend with workspace rooms, live Kanban updates, runtime payload validation, and revision-based conflict detection.
+
+[View project](./typescript-collaborative-workspace/)
+
+### 4. University Management API
+**Python · FastAPI · SQLAlchemy · SQLite · Pytest**
+
+A REST API for student, course, and enrollment management, with request validation, relational constraints, and automated API tests.
+
+[View project](./university-management-api/)
+
+### 5. Go Rate-Limiting API Gateway
+**Go · HTTP · Token Bucket · Concurrency**
+
+A small HTTP gateway demonstrating per-client token-bucket rate limiting, thread-safe shared state, HTTP 429 responses, and unit tests.
+
+[View project](./go-rate-limiting-gateway/)
+
+### 6. Infant Immunization Records — Android
+**Kotlin · Jetpack Compose · Firebase Authentication · Cloud Firestore**
+
+A caregiver-focused record-keeping prototype for child profiles, immunization history, and appointment notes, with owner-scoped Firestore data.
+
+[View project](./infant-immunization-android/)
 
 ## Other Projects
 
 ### Backend APIs
+- [Employee Payroll API](./employee-payroll-api/) — FastAPI and SQLite.
+- [Bank Account API](./bank-account-api/) — FastAPI and SQLite.
+- [Hotel Room Management API](./hotel-room-api/) — FastAPI and SQLite.
+- [Inventory & POS API](./inventory-pos-api/) — FastAPI and SQLite.
+- [Clinic Appointment API](./clinic-appointment-api/) — FastAPI and SQLite.
+- [Event Ticketing API](./event-ticketing-api/) — FastAPI and SQLite.
+- [Restaurant Ordering API](./restaurant-order-api/) — FastAPI and SQLite.
+- [Fleet & Maintenance API](./fleet-maintenance-api/) — FastAPI and SQLite.
+- [Job Application Tracker API](./job-application-tracker-api/) — FastAPI and SQLite.
+- [Community Volunteer Coordination API](./php-community-volunteer-api/) — PHP and SQLite.
+- [IT Service Desk & Asset Lifecycle API](./csharp-it-service-desk/) — ASP.NET Core and SQLite.
 
-- **[University Management API](./university-management-api/)** — FastAPI, SQLAlchemy and SQLite; students, courses and enrollments.
-- **[Employee Payroll API](./employee-payroll-api/)** — FastAPI and SQLite; employee records, payroll calculations and approval states. Withholding is configurable and is not a statutory tax implementation.
-- **[Bank Account API](./bank-account-api/)** — FastAPI and SQLite; accounts, deposits, withdrawals, transfers and ledger entries.
-- **[Hotel Room Management API](./hotel-room-api/)** — FastAPI and SQLite; rooms, guests, availability and reservations.
-- **[Inventory & POS API](./inventory-pos-api/)** — FastAPI and SQLite; product stock and multi-item checkout.
-- **[Clinic Appointment API](./clinic-appointment-api/)** — FastAPI and SQLite; provider schedules and appointment status workflow. Scheduling only, not clinical advice.
-- **[Event Ticketing API](./event-ticketing-api/)** — FastAPI and SQLite; event capacity and ticket reservations.
-- **[Restaurant Ordering API](./restaurant-order-api/)** — FastAPI and SQLite; menu stock, orders and kitchen workflow.
-- **[Fleet & Maintenance API](./fleet-maintenance-api/)** — FastAPI and SQLite; vehicles, drivers, trips and maintenance.
-- **[Job Application Tracker API](./job-application-tracker-api/)** — FastAPI and SQLite; application stages and follow-up tracking.
+### Mobile Applications
+- [Field Response Reports](./java-disaster-response-android/) — Java Android and Room.
+- [Travel Planner Mobile](./react-native-travel-planner/) — React Native and Expo.
+- [Ethiopian Calendar](./ethiopian-calendar-android/) — Kotlin and Jetpack Compose.
+- [Habit & Goal Tracker](./habit-goal-tracker-android/) — Kotlin and Jetpack Compose.
+- [Personal Budget & Expense Tracker](./personal-budget-android/) — Kotlin and Jetpack Compose.
+- [Campus Planner](./campus-planner-android/) — Kotlin and Jetpack Compose.
+- [Offline Notes](./offline-notes-android/) — Kotlin and Jetpack Compose.
 
-### Android applications
+### Python and Learning Projects
+- [Library Management System](./library-management-system/) — Python and SQLite.
+- [Student Management System](./student-management-system/) — Python and SQLite.
+- [University Course Management System (OOP)](./university-course-management-oop/) — object-oriented programming.
+- [Animal Polymorphism Demonstration](./animal-polymorphism-demo/) — inheritance and polymorphism.
+- [Payment Processing Demonstration](./payment-processing-demo/) — simulated payment-method polymorphism.
 
-- **[Infant Immunization Records](./infant-immunization-android/)** — Kotlin, Android Studio, Firebase Authentication and Cloud Firestore; caregiver-owned child profiles, immunization history and appointment records. Schedule templates are administrator-managed.
-- **[Ethiopian Calendar](./ethiopian-calendar-android/)** — Kotlin and Jetpack Compose; Ethiopian/Gregorian date conversion and Pagume handling.
-- **[Habit & Goal Tracker](./habit-goal-tracker-android/)** — Kotlin and Jetpack Compose; habits and local checklist tracking.
-- **[Personal Budget & Expense Tracker](./personal-budget-android/)** — Kotlin and Jetpack Compose; offline expense records and totals.
-- **[Campus Planner](./campus-planner-android/)** — Kotlin and Jetpack Compose; classes, exams and assignment scheduling.
-- **[Offline Notes](./offline-notes-android/)** — Kotlin and Jetpack Compose; local notes with search and editing.
+### Systems and Blockchain
+- [Rust Log Intelligence CLI](./rust-log-intelligence/) — Rust, Serde, and Clap.
+- [Supply Chain Provenance Contract](./solidity-supply-chain/) — Solidity and Foundry.
 
-### Python learning projects
+## Technologies
 
-- **[University Course Management System (OOP)](./university-course-management-oop/)** — classes, object relationships and enrollment management.
-- **[Library Management System](./library-management-system/)** — Python and SQLite; books, members, loans and returns.
-- **[Student Management System](./student-management-system/)** — Python and SQLite; student CRUD operations.
-- **[Animal Polymorphism Demonstration](./animal-polymorphism-demo/)** — abstraction, inheritance and method overriding.
-- **[Payment Processing Demonstration](./payment-processing-demo/)** — simulated payment-method polymorphism; does not process real payments.
+- **Languages:** Python, Java, JavaScript, TypeScript, Go, C#, PHP, Kotlin, Rust, Solidity
+- **Backend:** FastAPI, Spring Boot, ASP.NET Core, Node.js, REST APIs, Socket.IO
+- **Databases:** SQLite, H2, Room, Firebase Authentication, Cloud Firestore
+- **Mobile:** Android, Jetpack Compose, React Native, Expo
+- **Testing and tools:** pytest, HTTPX, Git, GitHub, Maven, Gradle, Foundry
 
-## Project Status
+## Project Scope and Transparency
 
-These repositories contain portfolio implementations, prototypes and learning projects at different stages. Build/test status and external configuration requirements are documented in each project README. They should not be assumed production-ready or security-audited.
+The repositories include portfolio implementations, prototypes, and learning projects at different stages. Each project README describes its setup, current functionality, and known limitations. These projects should not be assumed to be production-ready or security-audited. Where a project uses local or in-memory storage, or requires external configuration, that is stated in its documentation.
 
 ## Career Interests
 
-I am interested in opportunities in backend development, software engineering, Android/mobile development, and software quality assurance. I value practical problem-solving, maintainable code, clear documentation and continuous learning.
+I am interested in backend development, software engineering, data systems, mobile application development, and software quality assurance. I value practical problem-solving, maintainable code, testing, clear documentation, and continuous learning.
+
