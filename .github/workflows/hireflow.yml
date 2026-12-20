@@ -1,6 +1,7 @@
 name: HireFlow checks
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "hireflow/**"
