@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
 .env
@@ -11,3 +13,6 @@ venv/
 *.tif
 *.tiff
 output/
+input/
+applicants/
+*.log
