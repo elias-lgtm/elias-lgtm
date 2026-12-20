@@ -2,50 +2,66 @@ from datetime import date
 
 import pytest
 
-from passport_cv.mrz import MRZError, parse_td3
+from hireflow.mrz import MRZError, check_digit, parse_td3
 
 
-def _with_check_digit(value: str) -> str:
-    weights = (7, 3, 1)
-    def char_value(char):
-        if char == "<":
-            return 0
-        if char.isdigit():
-            return int(char)
-        return ord(char) - ord("A") + 10
-    return str(sum(char_value(c) * weights[i % 3] for i, c in enumerate(value)) % 10)
+LINE_1 = "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<"
+LINE_2 = "L898902C36UTO7408122F1204159ZE184226B<<<<<10"
 
 
-def sample_mrz():
-    line1 = "P<UTOERIKSSON<<ANNA<MARIA".ljust(44, "<")
-    line2 = "L898902C3" + "0" + "UTO" + "740812" + "2" + "F" + "120415" + "9" + "ZE184226B<<<<<" + "10"
-    # Build valid check digits and composite checksum for deterministic parser tests.
-    line2 = line2[:9] + _with_check_digit(line2[:9]) + line2[10:13] + line2[13:19] + _with_check_digit(line2[13:19]) + line2[20:27] + _with_check_digit(line2[21:27]) + line2[28:43]
-    composite = line2[0:10] + line2[13:20] + line2[21:43]
-    line2 = line2[:43] + _with_check_digit(composite)
-    return [line1, line2]
+def _line_with_birth_date(line: str, birth_date: str) -> str:
+    chars = list(line)
+    chars[13:19] = birth_date
+    chars[19] = check_digit(birth_date)
+    composite = "".join(chars[0:10] + chars[13:20] + chars[21:43])
+    chars[43] = check_digit(composite)
+    return "".join(chars)
 
 
-def test_rejects_wrong_number_of_lines():
-    with pytest.raises(MRZError):
-        parse_td3(["P<INVALID"])
+def test_known_icao_check_digit_example():
+    assert check_digit("L898902C3") == "6"
+
+
+def test_parses_known_td3_sample():
+    passport = parse_td3(
+        LINE_1,
+        LINE_2,
+        reference_date=date(2026, 1, 1),
+    )
+
+    assert passport.document_number == "L898902C3"
+    assert passport.issuer == "UTO"
+    assert passport.nationality == "UTO"
+    assert passport.full_name == "ANNA MARIA ERIKSSON"
+    assert passport.date_of_birth == date(1974, 8, 12)
+    assert passport.date_of_expiry == date(2012, 4, 15)
+    assert passport.sex == "F"
 
 
 def test_rejects_wrong_line_length():
-    with pytest.raises(MRZError):
-        parse_td3(["P<" + "<" * 42, "<" * 43])
+    with pytest.raises(MRZError, match="exactly 44"):
+        parse_td3(LINE_1, LINE_2[:-1], reference_date=date(2026, 1, 1))
 
 
-def test_parses_name_and_dates():
-    data = parse_td3(sample_mrz(), reference_year=2026)
-    assert data.surname == "ERIKSSON"
-    assert data.given_names == "ANNA MARIA"
-    assert data.date_of_birth == date(1974, 8, 12)
-    assert data.expiry_date == date(2032, 4, 15)
+def test_rejects_invalid_passport_number_check_digit():
+    corrupted = LINE_2[:9] + "7" + LINE_2[10:]
+    with pytest.raises(MRZError, match="passport-number check digit"):
+        parse_td3(LINE_1, corrupted, reference_date=date(2026, 1, 1))
 
 
-def test_rejects_corrupt_passport_check_digit():
-    lines = sample_mrz()
-    lines[1] = "X" + lines[1][1:]
-    with pytest.raises(MRZError):
-        parse_td3(lines, reference_year=2026)
+def test_rejects_invalid_optional_data_check_digit():
+    corrupted = LINE_2[:42] + "2" + LINE_2[43:]
+    with pytest.raises(MRZError, match="optional-data check digit"):
+        parse_td3(LINE_1, corrupted, reference_date=date(2026, 1, 1))
+
+
+def test_rejects_invalid_composite_check_digit():
+    corrupted = LINE_2[:-1] + ("1" if LINE_2[-1] != "1" else "2")
+    with pytest.raises(MRZError, match="composite check digit"):
+        parse_td3(LINE_1, corrupted, reference_date=date(2026, 1, 1))
+
+
+def test_refuses_ambiguous_birth_century():
+    ambiguous = _line_with_birth_date(LINE_2, "160101")
+    with pytest.raises(MRZError, match="century is ambiguous"):
+        parse_td3(LINE_1, ambiguous, reference_date=date(2026, 1, 1))
