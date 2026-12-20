@@ -11,7 +11,7 @@ I value readable code, thoughtful validation, automated testing, and documentati
 ### [HireFlow — Employment Document Automation](https://github.com/elias-lgtm/hireflow-employment-document-automation)
 **Python · OpenCV · Tesseract OCR · ICAO TD3 MRZ · python-docx · pytest**
 
-A local-first tool based on an employment-agency passport-to-CV workflow. It extracts and validates TD3 passport MRZ data, prepares draft Word CVs from a template, requires manual review, and keeps applicant files local. Includes a CLI, automated tests, and GitHub Actions checks. Batch processing and a web interface are not currently included.
+A local-first tool developed and used in an employment-agency passport-to-CV workflow. It extracts and validates TD3 passport MRZ data, prepares draft Word CVs from a template, and requires staff to review applicant details before generation. Includes a CLI, automated tests, and GitHub Actions checks. Batch processing and a web interface are not currently included.
 
 ### [Customer Data Quality Pipeline](https://github.com/elias-lgtm/customer-data-quality-pipeline)
 **Python · Pydantic · CSV · pytest**
