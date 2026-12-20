@@ -1,9 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "employment-document-processor"
-version = "0.1.0"
-description = "OCR-assisted passport MRZ validation and CV template processing"
+name = "hireflow-document-automation"
+version = "1.0.0"
+description = "Local-first passport MRZ validation and employment CV document automation"
+readme = "README.md"
 requires-python = ">=3.10"
+dependencies = [
+    "opencv-python-headless>=4.8",
+    "pytesseract>=0.3.10",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "Pillow>=10.0",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+hireflow = "hireflow.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "-ra"
