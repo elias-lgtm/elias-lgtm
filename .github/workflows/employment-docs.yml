@@ -1,4 +1,4 @@
-name: Employment Document Processor Tests
+name: HireFlow Tests
 
 on:
   push:
