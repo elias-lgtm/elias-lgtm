@@ -47,7 +47,7 @@ The project extends a workflow used in an employment-agency setting: reducing re
 
 Install the project dependencies from this directory:
 
-    python -m pip install -r requirements.txt
+    python -m pip install -r requirements.txt -e .
 
 On Windows, if Tesseract is not available on PATH, set its executable location:
 
