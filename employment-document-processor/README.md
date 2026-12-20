@@ -1,5 +1,7 @@
 # Employment Document Processor
 
+[![Tests](https://github.com/elias-lgtm/elias-lgtm/actions/workflows/employment-docs.yml/badge.svg)](https://github.com/elias-lgtm/elias-lgtm/actions/workflows/employment-docs.yml)
+
 A Python tool for extracting passport MRZ data with OCR and preparing applicant CV documents from a Word template.
 
 This project is an extension of a workflow developed to reduce repetitive applicant-data entry in an employment-agency setting.
