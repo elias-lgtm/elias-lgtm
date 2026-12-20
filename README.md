@@ -8,6 +8,11 @@ I value readable code, thoughtful validation, automated testing, and documentati
 
 ## Featured Projects
 
+### [Employment Document Processor](https://github.com/elias-lgtm/elias-lgtm/tree/main/employment-document-processor)
+**Python · OpenCV · Tesseract OCR · ICAO MRZ · python-docx · pytest**
+
+An OCR-assisted workflow for validating passport machine-readable-zone data and preparing applicant CV documents from Word templates. Includes MRZ check-digit validation, configurable date interpretation, and automated tests. Built as an extension of a real employment-agency workflow.
+
 ### [Customer Data Quality Pipeline](https://github.com/elias-lgtm/customer-data-quality-pipeline)
 **Python · Pydantic · CSV · pytest**
 
