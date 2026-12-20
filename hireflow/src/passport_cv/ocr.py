@@ -3,13 +3,14 @@ from pathlib import Path
 import cv2
 import pytesseract
 
+
 def extract_mrz(image_path: Path, tesseract_cmd: str | None = None) -> str:
     if tesseract_cmd:
         pytesseract.pytesseract.tesseract_cmd = tesseract_cmd
     image = cv2.imread(str(image_path))
     if image is None:
         raise FileNotFoundError(f"Cannot open passport image: {image_path}")
-    height, width = image.shape[:2]
+    height = image.shape[0]
     roi = image[int(height * 0.62):height, :]
     if roi.size == 0:
         raise ValueError("Passport image is too small for MRZ extraction.")
