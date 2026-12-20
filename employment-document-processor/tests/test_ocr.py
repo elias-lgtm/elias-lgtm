@@ -18,6 +18,7 @@ def test_rejects_incomplete_mrz():
 
 
 def test_rejects_multiple_candidate_pairs():
-    text = "\n".join((LINE_1, LINE_2, LINE_1, LINE_2))
+    other_line = "X" * 44
+    text = "\n".join((LINE_1, LINE_2, LINE_1, other_line))
     with pytest.raises(OCRRecognitionError, match="More than one"):
         find_mrz_pair(text)
